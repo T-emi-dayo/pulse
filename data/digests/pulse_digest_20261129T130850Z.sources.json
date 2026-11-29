@@ -1,0 +1,122 @@
+[
+  {
+    "title": "[pydantic/pydantic-ai] CLAI2 bleeding",
+    "url": "https://github.com/pydantic/pydantic-ai/releases/tag/clai2-bleeding",
+    "source_type": "github_release",
+    "source_name": "pydantic",
+    "topic": "LLM Agents & Frameworks",
+    "published_at": "2026-11-29T01:16:17+00:00"
+  },
+  {
+    "title": "[BerriAI/litellm] v1.113.0-dev.2",
+    "url": "https://github.com/BerriAI/litellm/releases/tag/v1.113.0-dev.2",
+    "source_type": "github_release",
+    "source_name": "BerriAI",
+    "topic": "LLM Agents & Frameworks",
+    "published_at": "2026-11-28T18:33:03+00:00"
+  },
+  {
+    "title": "[BerriAI/litellm] v1.112.0-rc.2",
+    "url": "https://github.com/BerriAI/litellm/releases/tag/v1.112.0-rc.2",
+    "source_type": "github_release",
+    "source_name": "BerriAI",
+    "topic": "LLM Agents & Frameworks",
+    "published_at": "2026-11-29T01:38:09+00:00"
+  },
+  {
+    "title": "[BerriAI/litellm] v1.111.1",
+    "url": "https://github.com/BerriAI/litellm/releases/tag/v1.111.1",
+    "source_type": "github_release",
+    "source_name": "BerriAI",
+    "topic": "LLM Agents & Frameworks",
+    "published_at": "2026-11-29T00:54:12+00:00"
+  },
+  {
+    "title": "[BerriAI/litellm] 1.108.21 (LTS)",
+    "url": "https://github.com/BerriAI/litellm/releases/tag/v1.108.21",
+    "source_type": "github_release",
+    "source_name": "BerriAI",
+    "topic": "LLM Agents & Frameworks",
+    "published_at": "2026-11-29T00:53:38+00:00"
+  },
+  {
+    "title": "[ggerganov/llama.cpp] b12845: webgpu: apply the weight scale of MUL_MAT and MUL_MAT_ID (#33266)",
+    "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b12845",
+    "source_type": "github_release",
+    "source_name": "ggml-org",
+    "topic": "MLOps & AI Infrastructure",
+    "published_at": "2026-11-29T13:01:00+00:00"
+  },
+  {
+    "title": "[ggerganov/llama.cpp] b12844",
+    "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b12844",
+    "source_type": "github_release",
+    "source_name": "ggml-org",
+    "topic": "MLOps & AI Infrastructure",
+    "published_at": "2026-11-29T10:05:57+00:00"
+  },
+  {
+    "title": "[ggerganov/llama.cpp] b12843",
+    "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b12843",
+    "source_type": "github_release",
+    "source_name": "ggml-org",
+    "topic": "MLOps & AI Infrastructure",
+    "published_at": "2026-11-28T22:35:15+00:00"
+  },
+  {
+    "title": "[ggerganov/llama.cpp] b12842",
+    "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b12842",
+    "source_type": "github_release",
+    "source_name": "ggml-org",
+    "topic": "MLOps & AI Infrastructure",
+    "published_at": "2026-11-28T22:02:57+00:00"
+  },
+  {
+    "title": "[ggerganov/llama.cpp] b12840",
+    "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b12840",
+    "source_type": "github_release",
+    "source_name": "ggml-org",
+    "topic": "MLOps & AI Infrastructure",
+    "published_at": "2026-11-28T21:43:29+00:00"
+  },
+  {
+    "title": "[ggerganov/llama.cpp] b12839",
+    "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b12839",
+    "source_type": "github_release",
+    "source_name": "ggml-org",
+    "topic": "MLOps & AI Infrastructure",
+    "published_at": "2026-11-28T20:33:31+00:00"
+  },
+  {
+    "title": "[ollama/ollama] v0.40.20",
+    "url": "https://github.com/ollama/ollama/releases/tag/v0.40.20-rc0",
+    "source_type": "github_release",
+    "source_name": "ollama",
+    "topic": "MLOps & AI Infrastructure",
+    "published_at": "2026-11-28T23:06:39+00:00"
+  },
+  {
+    "title": "禾流論壇》民進黨牛刀小試AI 下次選舉Agentic操盤（陳國祥）",
+    "url": "https://www.chinatimes.com/opinion/20261129002912-262110",
+    "source_type": "news",
+    "source_name": "中時新聞網",
+    "topic": "LLM Agents & Frameworks",
+    "published_at": "2026-11-29T13:08:15.795151+00:00"
+  },
+  {
+    "title": "Asean pushes for binding AI governance under regional digital economy pact",
+    "url": "https://tradersunion.com/news/geopolitics-trade/show/4459978-asean-ai-governance-digital-economy/",
+    "source_type": "news",
+    "source_name": "tradersunion",
+    "topic": "MLOps & AI Infrastructure",
+    "published_at": "2026-11-29T13:08:17.328105+00:00"
+  },
+  {
+    "title": "US jobs data, OPEC+ and BoJ outlook to take centre stage next week ahead of Fed meeting",
+    "url": "https://www.moneycontrol.com/news/opinion/us-jobs-data-opec-and-boj-outlook-to-take-centre-stage-next-week-ahead-of-fed-meeting-14091240.html",
+    "source_type": "news",
+    "source_name": "Moneycontrol",
+    "topic": "AI Safety & Evaluation",
+    "published_at": "2026-11-29T13:08:18.760685+00:00"
+  }
+]

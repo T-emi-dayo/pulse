@@ -1,0 +1,7 @@
+{
+  "run_key": "2026-w48",
+  "started_at": "2026-11-30T17:56:23.444673+00:00",
+  "status": "failed",
+  "error": "Could not push to the learning repo; check token access and retry.",
+  "finished_at": "2026-11-30T17:56:38.560976+00:00"
+}

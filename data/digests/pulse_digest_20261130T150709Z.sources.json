@@ -1,0 +1,146 @@
+[
+  {
+    "title": "Intro to Claude - Claude Platform Docs [Updated]",
+    "url": "https://docs.anthropic.com/en/docs/welcome",
+    "source_type": "docs",
+    "source_name": "docs.anthropic.com",
+    "topic": "Foundation Models & Research",
+    "published_at": "2026-11-30T15:06:25.651589+00:00"
+  },
+  {
+    "title": "[crewAIInc/crewAI] 1.15.47",
+    "url": "https://github.com/crewAIInc/crewAI/releases/tag/1.15.47",
+    "source_type": "github_release",
+    "source_name": "crewAIInc",
+    "topic": "LLM Agents & Frameworks",
+    "published_at": "2026-11-30T13:42:56+00:00"
+  },
+  {
+    "title": "[crewAIInc/crewAI] 1.15.46",
+    "url": "https://github.com/crewAIInc/crewAI/releases/tag/1.15.46",
+    "source_type": "github_release",
+    "source_name": "crewAIInc",
+    "topic": "LLM Agents & Frameworks",
+    "published_at": "2026-11-30T10:30:21+00:00"
+  },
+  {
+    "title": "[pydantic/pydantic-ai] CLAI2 bleeding",
+    "url": "https://github.com/pydantic/pydantic-ai/releases/tag/clai2-bleeding",
+    "source_type": "github_release",
+    "source_name": "pydantic",
+    "topic": "LLM Agents & Frameworks",
+    "published_at": "2026-11-30T14:34:34+00:00"
+  },
+  {
+    "title": "[ggerganov/llama.cpp] b12865: model: add get_yarn_attn_factor (#33314)",
+    "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b12865",
+    "source_type": "github_release",
+    "source_name": "ggml-org",
+    "topic": "MLOps & AI Infrastructure",
+    "published_at": "2026-11-30T11:50:02+00:00"
+  },
+  {
+    "title": "[ggerganov/llama.cpp] b12864",
+    "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b12864",
+    "source_type": "github_release",
+    "source_name": "ggml-org",
+    "topic": "MLOps & AI Infrastructure",
+    "published_at": "2026-11-30T14:03:21+00:00"
+  },
+  {
+    "title": "[ggerganov/llama.cpp] b12863: bert : support Sentence Transformers dense output projections (#33280)",
+    "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b12863",
+    "source_type": "github_release",
+    "source_name": "ggml-org",
+    "topic": "MLOps & AI Infrastructure",
+    "published_at": "2026-11-30T10:21:19+00:00"
+  },
+  {
+    "title": "[ggerganov/llama.cpp] b12860",
+    "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b12860",
+    "source_type": "github_release",
+    "source_name": "ggml-org",
+    "topic": "MLOps & AI Infrastructure",
+    "published_at": "2026-11-30T10:03:35+00:00"
+  },
+  {
+    "title": "[ggerganov/llama.cpp] b12859",
+    "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b12859",
+    "source_type": "github_release",
+    "source_name": "ggml-org",
+    "topic": "MLOps & AI Infrastructure",
+    "published_at": "2026-11-30T11:34:55+00:00"
+  },
+  {
+    "title": "[ggerganov/llama.cpp] b12858",
+    "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b12858",
+    "source_type": "github_release",
+    "source_name": "ggml-org",
+    "topic": "MLOps & AI Infrastructure",
+    "published_at": "2026-11-30T08:30:53+00:00"
+  },
+  {
+    "title": "[ggerganov/llama.cpp] b12857",
+    "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b12857",
+    "source_type": "github_release",
+    "source_name": "ggml-org",
+    "topic": "MLOps & AI Infrastructure",
+    "published_at": "2026-11-30T07:54:01+00:00"
+  },
+  {
+    "title": "[ggerganov/llama.cpp] b12856",
+    "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b12856",
+    "source_type": "github_release",
+    "source_name": "ggml-org",
+    "topic": "MLOps & AI Infrastructure",
+    "published_at": "2026-11-30T07:25:00+00:00"
+  },
+  {
+    "title": "[ggerganov/llama.cpp] b12855",
+    "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b12855",
+    "source_type": "github_release",
+    "source_name": "ggml-org",
+    "topic": "MLOps & AI Infrastructure",
+    "published_at": "2026-11-30T02:07:00+00:00"
+  },
+  {
+    "title": "[ggerganov/llama.cpp] b12854",
+    "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b12854",
+    "source_type": "github_release",
+    "source_name": "ggml-org",
+    "topic": "MLOps & AI Infrastructure",
+    "published_at": "2026-11-30T01:04:47+00:00"
+  },
+  {
+    "title": "[unslothai/unsloth] Memory + Personalization",
+    "url": "https://github.com/unslothai/unsloth/releases/tag/v0.1.926-beta",
+    "source_type": "github_release",
+    "source_name": "unslothai",
+    "topic": "Open Source Models & Fine-tuning",
+    "published_at": "2026-11-30T14:57:29+00:00"
+  },
+  {
+    "title": "Agentic AI in Telecom: Inside the Shift From Automated to Autonomous Networks",
+    "url": "https://pctechmag.com/2026/11/agentic-ai-in-telecom-inside-the-shift-from-automated-to-autonomous-networks/",
+    "source_type": "news",
+    "source_name": "PC Tech Magazine",
+    "topic": "LLM Agents & Frameworks",
+    "published_at": "2026-11-30T12:05:00+00:00"
+  },
+  {
+    "title": "A 90-day wait before AI can build better AI? Inside Dario Amodei's 5 principles for AI laws",
+    "url": "https://www.msn.com/en-in/news/other/a-90-day-wait-before-ai-can-build-better-ai-inside-dario-amodeis-5-principles-for-ai-laws/ar-AA2iyHzk?ocid=BingNewsVerp",
+    "source_type": "news",
+    "source_name": "NDTV Profit on MSN",
+    "topic": "MLOps & AI Infrastructure",
+    "published_at": "2026-11-30T15:06:27.753950+00:00"
+  },
+  {
+    "title": "Martínez llama a rearmar el PSOE desde ya y cree que Sánchez ha dado ejemplo de liderazgo",
+    "url": "https://www.msn.com/es-es/noticias/other/martínez-llama-a-rearmar-el-psoe-desde-ya-y-cree-que-sánchez-ha-dado-ejemplo-de-liderazgo/vi-AA2ixTmh?ocid=BingNewsVerp",
+    "source_type": "news",
+    "source_name": "Europa Press on MSN",
+    "topic": "Open Source Models & Fine-tuning",
+    "published_at": "2026-11-30T15:06:28.456429+00:00"
+  }
+]

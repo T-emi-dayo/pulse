@@ -1,0 +1,170 @@
+[
+  {
+    "title": "Introducing DR Tulu 2: An open deep research agent trained in diverse simulated environments",
+    "url": "https://huggingface.co/blog/allenai/dr-tulu2",
+    "source_type": "blog",
+    "source_name": "huggingface.co",
+    "topic": "LLM Agents & Frameworks",
+    "published_at": "2026-12-01T15:56:55+00:00"
+  },
+  {
+    "title": "Enterprise RAG Advent Calendar: 24 Days to Shape a Perfect Pipeline",
+    "url": "https://towardsdatascience.com/enterprise-rag-advent-calendar-24-days-to-shape-a-perfect-pipeline/",
+    "source_type": "blog",
+    "source_name": "towardsdatascience.com",
+    "topic": "LLM Agents & Frameworks",
+    "published_at": "2026-12-01T18:54:46+00:00"
+  },
+  {
+    "title": "Transformers · Hugging Face [Updated]",
+    "url": "https://huggingface.co/docs/transformers/index",
+    "source_type": "docs",
+    "source_name": "huggingface.co",
+    "topic": "MLOps & AI Infrastructure",
+    "published_at": "2026-12-01T22:25:09.017745+00:00"
+  },
+  {
+    "title": "[langchain-ai/langgraph] langgraph==1.2.25",
+    "url": "https://github.com/langchain-ai/langgraph/releases/tag/1.2.25",
+    "source_type": "github_release",
+    "source_name": "langchain-ai",
+    "topic": "LLM Agents & Frameworks",
+    "published_at": "2026-12-01T15:43:20+00:00"
+  },
+  {
+    "title": "[langchain-ai/langgraph] langgraph-cli==0.4.45",
+    "url": "https://github.com/langchain-ai/langgraph/releases/tag/cli%3D%3D0.4.45",
+    "source_type": "github_release",
+    "source_name": "langchain-ai",
+    "topic": "LLM Agents & Frameworks",
+    "published_at": "2026-12-01T20:56:52+00:00"
+  },
+  {
+    "title": "[pydantic/pydantic-ai] CLAI2 bleeding",
+    "url": "https://github.com/pydantic/pydantic-ai/releases/tag/clai2-bleeding",
+    "source_type": "github_release",
+    "source_name": "pydantic",
+    "topic": "LLM Agents & Frameworks",
+    "published_at": "2026-12-01T22:23:59+00:00"
+  },
+  {
+    "title": "[anthropics/anthropic-sdk-python] v2.16.0",
+    "url": "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.16.0",
+    "source_type": "github_release",
+    "source_name": "anthropics",
+    "topic": "Foundation Models & Research",
+    "published_at": "2026-12-01T16:38:55+00:00"
+  },
+  {
+    "title": "[openai/openai-python] README Updated",
+    "url": "https://github.com/openai/openai-python#readme",
+    "source_type": "github_readme",
+    "source_name": "openai",
+    "topic": "Foundation Models & Research",
+    "published_at": "2026-12-01T22:25:17.084323+00:00"
+  },
+  {
+    "title": "[meta-llama/llama-stack] README Updated",
+    "url": "https://github.com/meta-llama/llama-stack#readme",
+    "source_type": "github_readme",
+    "source_name": "meta-llama",
+    "topic": "Foundation Models & Research",
+    "published_at": "2026-12-01T22:25:17.084323+00:00"
+  },
+  {
+    "title": "[ggerganov/llama.cpp] b12910",
+    "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b12910",
+    "source_type": "github_release",
+    "source_name": "ggml-org",
+    "topic": "MLOps & AI Infrastructure",
+    "published_at": "2026-12-01T14:43:55+00:00"
+  },
+  {
+    "title": "[ggerganov/llama.cpp] b12909",
+    "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b12909",
+    "source_type": "github_release",
+    "source_name": "ggml-org",
+    "topic": "MLOps & AI Infrastructure",
+    "published_at": "2026-12-01T22:17:35+00:00"
+  },
+  {
+    "title": "[ggerganov/llama.cpp] b12907",
+    "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b12907",
+    "source_type": "github_release",
+    "source_name": "ggml-org",
+    "topic": "MLOps & AI Infrastructure",
+    "published_at": "2026-12-01T21:58:21+00:00"
+  },
+  {
+    "title": "[ggerganov/llama.cpp] b12905",
+    "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b12905",
+    "source_type": "github_release",
+    "source_name": "ggml-org",
+    "topic": "MLOps & AI Infrastructure",
+    "published_at": "2026-12-01T21:18:43+00:00"
+  },
+  {
+    "title": "[ggerganov/llama.cpp] b12904",
+    "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b12904",
+    "source_type": "github_release",
+    "source_name": "ggml-org",
+    "topic": "MLOps & AI Infrastructure",
+    "published_at": "2026-12-01T20:16:45+00:00"
+  },
+  {
+    "title": "[ggerganov/llama.cpp] b12903",
+    "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b12903",
+    "source_type": "github_release",
+    "source_name": "ggml-org",
+    "topic": "MLOps & AI Infrastructure",
+    "published_at": "2026-12-01T19:37:13+00:00"
+  },
+  {
+    "title": "[ggerganov/llama.cpp] b12902",
+    "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b12902",
+    "source_type": "github_release",
+    "source_name": "ggml-org",
+    "topic": "MLOps & AI Infrastructure",
+    "published_at": "2026-12-01T19:16:58+00:00"
+  },
+  {
+    "title": "[ggerganov/llama.cpp] b12901: server: background tasks for the built-in shell tool (#33391)",
+    "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b12901",
+    "source_type": "github_release",
+    "source_name": "ggml-org",
+    "topic": "MLOps & AI Infrastructure",
+    "published_at": "2026-12-01T13:12:38+00:00"
+  },
+  {
+    "title": "[ggerganov/llama.cpp] b12900",
+    "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b12900",
+    "source_type": "github_release",
+    "source_name": "ggml-org",
+    "topic": "MLOps & AI Infrastructure",
+    "published_at": "2026-12-01T14:23:02+00:00"
+  },
+  {
+    "title": "[ggerganov/llama.cpp] b12899: metal : keep the MUL_MAT weight scale off skipped MoE slots (#33430)",
+    "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b12899",
+    "source_type": "github_release",
+    "source_name": "ggml-org",
+    "topic": "MLOps & AI Infrastructure",
+    "published_at": "2026-12-01T10:37:31+00:00"
+  },
+  {
+    "title": "[unslothai/unsloth] Memory + Personalization",
+    "url": "https://github.com/unslothai/unsloth/releases/tag/v0.1.926-beta",
+    "source_type": "github_release",
+    "source_name": "unslothai",
+    "topic": "Open Source Models & Fine-tuning",
+    "published_at": "2026-12-01T02:25:04+00:00"
+  },
+  {
+    "title": "Tech News",
+    "url": "https://www.marktechpost.com/category/tech-news/page/286/",
+    "source_type": "news",
+    "source_name": "MarkTechPost",
+    "topic": "Foundation Models & Research",
+    "published_at": "2026-12-01T00:00:00+00:00"
+  }
+]

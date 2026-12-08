@@ -1,11 +1,11 @@
 {
   "langchain-ai/langgraph": {
     "hash": "3a13e257af1216962d53d72414a7f44ac1fc5cea34d994bdff60ea2a3b045933",
-    "last_checked": "2026-12-07T14:57:47.972537+00:00"
+    "last_checked": "2026-12-08T15:20:05.378162+00:00"
   },
   "langchain-ai/langchain": {
     "hash": "9e6d706b38215c6979ef398ba72181b0f9099b8150f317c4c221877456c2dc2e",
-    "last_checked": "2026-12-07T14:57:47.972537+00:00"
+    "last_checked": "2026-12-08T15:20:05.378162+00:00"
   },
   "langchain-ai/langchain-google": {
     "hash": "9d04166f8ad04daa6621640780cd8c981611be3f921845dcdd758180bbdad8aa",
@@ -13,11 +13,11 @@
   },
   "anthropics/anthropic-sdk-python": {
     "hash": "6ff49f4723c1eb500bab6941e2e2d109993580c3ebe318752bd4c88b41f22a1f",
-    "last_checked": "2026-12-07T14:57:52.394565+00:00"
+    "last_checked": "2026-12-08T15:20:11.483528+00:00"
   },
   "BerriAI/litellm": {
-    "hash": "298bfd630b9b61eaf7b6ce036bf2b4dcd1cce9493921a6ec78ee8bda25ca841d",
-    "last_checked": "2026-12-07T14:57:47.972537+00:00"
+    "hash": "cbe7b219dc47c716d884a69980a4d76a09e89bdb1c25297d9b26ca3f77d3addc",
+    "last_checked": "2026-12-08T15:20:05.378162+00:00"
   },
   "googleapis/python-genai": {
     "hash": "676e37a756f7b2164bb9d342a00fd9938c3185f7faa8f48810bacc6d8de846db",
@@ -32,87 +32,87 @@
     "last_checked": "2026-04-10T00:11:29.461879+00:00"
   },
   "openai/openai-python": {
-    "hash": "1d4f01b552032a3b0549dc80f04a81495fdf5906c78beebe631f6251890eedc5",
-    "last_checked": "2026-12-07T14:57:52.394565+00:00"
+    "hash": "dbccdde47f22d3c3c34614d43a6e1a3bd6e942a9c6860f22841c945d90920e5a",
+    "last_checked": "2026-12-08T15:20:11.483528+00:00"
   },
   "microsoft/autogen": {
     "hash": "60fa90168565070a61b0f28296ff590bd6853da2477141f5ed0775007c20d7f2",
-    "last_checked": "2026-12-07T14:57:47.972537+00:00"
+    "last_checked": "2026-12-08T15:20:05.378162+00:00"
   },
   "run-llama/llama_index": {
     "hash": "625c49e7dedf84826b350be28d118e7823e669504689105611e91ff709406d1f",
-    "last_checked": "2026-12-07T14:57:47.972537+00:00"
+    "last_checked": "2026-12-08T15:20:05.378162+00:00"
   },
   "crewAIInc/crewAI": {
     "hash": "3b866b40b1b23058e4fc3cc8ee6194a96bfa9b1d18c82724f8990fd0dd2814cf",
-    "last_checked": "2026-12-07T14:57:47.972537+00:00"
+    "last_checked": "2026-12-08T15:20:05.378162+00:00"
   },
   "pydantic/pydantic-ai": {
-    "hash": "c55f29f2769a6556ab4e1c2732d6c8dd3a405014e5c7fe13c65f6404f889f79b",
-    "last_checked": "2026-12-07T14:57:47.972537+00:00"
+    "hash": "93e281314fceb5513ec639d114a4e44e7deb5c7cd38b5af6cedeab6505014f0d",
+    "last_checked": "2026-12-08T15:20:05.378162+00:00"
   },
   "google-gemini/generative-ai-python": {
     "hash": "f475f67c645504b4345b450c589661335c561cd89c5b0b901c3d6badb432cb10",
-    "last_checked": "2026-12-07T14:57:52.394565+00:00"
+    "last_checked": "2026-12-08T15:20:11.483528+00:00"
   },
   "mistralai/mistral-inference": {
     "hash": "be9ff9760021cf2de90d422cd76130c4db1b6f0666271de591dd932203551544",
-    "last_checked": "2026-12-07T14:57:52.394565+00:00"
+    "last_checked": "2026-12-08T15:20:11.483528+00:00"
   },
   "meta-llama/llama-stack": {
     "hash": "cc600a90aae45cbcc643e57f3c83128d63d472798145e92b068b81951ca3101f",
-    "last_checked": "2026-12-07T14:57:52.394565+00:00"
+    "last_checked": "2026-12-08T15:20:11.483528+00:00"
   },
   "vllm-project/vllm": {
     "hash": "ba4998a8520051250ec81c60187203745e6bc0b9c197af6e1b6a73143f5e575e",
-    "last_checked": "2026-12-07T14:58:03.139401+00:00"
+    "last_checked": "2026-12-08T15:20:25.345384+00:00"
   },
   "ggerganov/llama.cpp": {
-    "hash": "461b38efc8ce48e8c752e38daba1aaf6169aba4ed81c2651d6e2e031d708f771",
-    "last_checked": "2026-12-07T14:58:03.139401+00:00"
+    "hash": "c0b58d3d5b3c7cca46944c7e9c5f9324bf80ed22b0be13dfe4f5bc915cba8b83",
+    "last_checked": "2026-12-08T15:20:25.345384+00:00"
   },
   "ollama/ollama": {
     "hash": "02904cdfc8865b25f7f9946af07e45acb3d257a11ec2730d75c3e4f3b5c793f5",
-    "last_checked": "2026-12-07T14:58:03.139401+00:00"
+    "last_checked": "2026-12-08T15:20:25.345384+00:00"
   },
   "mlflow/mlflow": {
     "hash": "e314159c9badb74327a060706b7e89c910cf57e74d3e0a4b6ecff83cd3e54b91",
-    "last_checked": "2026-12-07T14:58:03.139401+00:00"
+    "last_checked": "2026-12-08T15:20:25.345384+00:00"
   },
   "huggingface/transformers": {
     "hash": "79d656bac5a82cca071d525fa18e807ecd0f1211e4c9fca539eda18848999e81",
-    "last_checked": "2026-12-07T14:58:03.139401+00:00"
+    "last_checked": "2026-12-08T15:20:25.345384+00:00"
   },
   "chroma-core/chroma": {
     "hash": "a71f91e5fadfb03772be1f76b0bab7116eea1bfc6cc9bc4fb190ce95dd275264",
-    "last_checked": "2026-12-07T14:58:03.139401+00:00"
+    "last_checked": "2026-12-08T15:20:25.345384+00:00"
   },
   "qdrant/qdrant": {
     "hash": "a8587607603bddf76ae7b4ef843238a95fb3f68ebaab486356043e2829199d11",
-    "last_checked": "2026-12-07T14:58:03.139401+00:00"
+    "last_checked": "2026-12-08T15:20:25.345384+00:00"
   },
   "unslothai/unsloth": {
     "hash": "a4be9330b62cce8ce090addc79af68bffe6dac8199d94bd059bad9ad254a37d6",
-    "last_checked": "2026-12-07T14:58:09.212845+00:00"
+    "last_checked": "2026-12-08T15:20:33.287563+00:00"
   },
   "huggingface/trl": {
     "hash": "9a788536f5ed9a21646040cc999a00aa79674f716744d1c799d0b20ac65d2301",
-    "last_checked": "2026-12-07T14:58:09.212845+00:00"
+    "last_checked": "2026-12-08T15:20:33.287563+00:00"
   },
   "huggingface/peft": {
     "hash": "bded606f05727a975a03625a7b0b561be8b048ffacafd78874e80242d981f2d2",
-    "last_checked": "2026-12-07T14:58:09.212845+00:00"
+    "last_checked": "2026-12-08T15:20:33.287563+00:00"
   },
   "microsoft/LoRA": {
     "hash": "ce0b726fedd1198ebd841093b53ff5490672ffb2264479d8be044b5826a791c6",
-    "last_checked": "2026-12-07T14:58:09.212845+00:00"
+    "last_checked": "2026-12-08T15:20:33.287563+00:00"
   },
   "pytorch/torchtune": {
     "hash": "3d5d4969647c1ee61bfa7a9295234ca32ca701442e3b44727cbda58de76f4b95",
-    "last_checked": "2026-12-07T14:58:09.212845+00:00"
+    "last_checked": "2026-12-08T15:20:33.287563+00:00"
   },
   "ray-project/ray": {
     "hash": "27d1e25d12e737128e04b73efb0f55c1514011a6c6a137ee9f0b692db403034e",
-    "last_checked": "2026-12-07T14:58:03.139401+00:00"
+    "last_checked": "2026-12-08T15:20:25.345384+00:00"
   }
 }

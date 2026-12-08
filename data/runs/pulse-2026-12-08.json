@@ -1,0 +1,8 @@
+{
+  "run_key": "2026-12-08",
+  "status": "failed",
+  "started_at": "2026-12-08T15:19:55.782350+00:00",
+  "finished_at": "2026-12-08T15:20:51.459637+00:00",
+  "stage": "graph",
+  "error": "expected string or bytes-like object, got 'list'"
+}

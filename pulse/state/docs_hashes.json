@@ -32,15 +32,15 @@
     "last_checked": "2026-04-13T15:04:47.706620+00:00"
   },
   "https://docs.anthropic.com/en/docs/welcome": {
-    "hash": "3395038394d838039ec3cca23f6de99ee525530713b8a1fb3e7eea0f8021b227",
-    "last_checked": "2026-12-07T14:57:39.366822+00:00"
+    "hash": "42ae7068d734519b253b8912d95d10a92f6bd1b123caf4b14b4ef9d6a55c63f9",
+    "last_checked": "2026-12-08T15:19:55.791632+00:00"
   },
   "https://huggingface.co/docs/transformers/index": {
-    "hash": "069c6920232a62bc5a3ee011dd0e27355480d90f07a34a3792c90b232e613058",
-    "last_checked": "2026-12-07T14:57:40.594103+00:00"
+    "hash": "c907743cd8058e6bbaa1adc5f0f9e2bebfc785645e6db156105e8f7c12153242",
+    "last_checked": "2026-12-08T15:19:57.174340+00:00"
   },
   "https://docs.ray.io/en/latest/index.html": {
     "hash": "bd617d5aa824d09156cf7f5a6d446cdfc8279f8bfcfeccf64f935a529904bf96",
-    "last_checked": "2026-12-07T14:57:40.594103+00:00"
+    "last_checked": "2026-12-08T15:19:57.174340+00:00"
   }
 }

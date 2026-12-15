@@ -1,4 +1,5 @@
 import feedparser
+import time
 from datetime import datetime, timezone, timedelta
 
 from src.schemas.RawItem import RawItem
@@ -14,6 +15,31 @@ DEFAULT_FEEDS: list[str] = [
 ]
 
 CUTOFF_HOURS = 24
+FEED_PARSE_ATTEMPTS = 3
+
+
+def _parse_feed(feed_url: str):
+    """Retry transient feed failures and retain entries parsed before bad XML."""
+    for attempt in range(FEED_PARSE_ATTEMPTS):
+        try:
+            feed = feedparser.parse(feed_url)
+        except Exception as exc:
+            if attempt == FEED_PARSE_ATTEMPTS - 1:
+                print(f"[blog] Failed to fetch/parse feed {feed_url}: {exc}")
+                return None
+            time.sleep(0.5 * (2 ** attempt))
+            continue
+
+        if not feed.bozo:
+            return feed
+        if feed.entries:
+            print(f"[blog] Feed {feed_url} has malformed XML; using {len(feed.entries)} parsed entr(y/ies).")
+            return feed
+        if attempt == FEED_PARSE_ATTEMPTS - 1:
+            print(f"[blog] Failed to parse feed {feed_url} after {FEED_PARSE_ATTEMPTS} attempts: {feed.bozo_exception}")
+            return None
+        time.sleep(0.5 * (2 ** attempt))
+    return None
 
 
 def _get_cutoff() -> datetime:
@@ -49,9 +75,8 @@ def fetch_blogs(feed_urls: list[str], keywords: list[str]) -> list[RawItem]:
     items: list[RawItem] = []
 
     for feed_url in feeds_to_parse:
-        feed = feedparser.parse(feed_url)
-        if feed.bozo:
-            print(f"[blog] Failed to parse feed {feed_url}: {feed.bozo_exception}")
+        feed = _parse_feed(feed_url)
+        if feed is None:
             continue
 
         for entry in feed.entries:

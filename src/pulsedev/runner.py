@@ -9,7 +9,7 @@ from pathlib import Path
 import resend
 
 from src.config.settings import settings
-from src.pulsedev.digests import read_weekly_digests, week_window
+from src.pulsedev.digests import read_latest_digests, read_weekly_digests, week_window
 from src.pulsedev.learning_repo import LearningRepo
 from src.pulsedev.picker import build_picker_prompt, choose_pick
 from src.pulsedev.status_policy import apply_weekly_policy, build_carry_over_note
@@ -68,7 +68,14 @@ def main() -> None:
     try:
         digests = read_weekly_digests(ROOT / "data" / "digests", start, end)
         if not digests:
-            raise RuntimeError(f"No saved Pulse digests found for {start} through {end}.")
+            digests = read_latest_digests(ROOT / "data" / "digests", start)
+            if digests:
+                logger.warning(
+                    "No saved Pulse digests found for %s through %s; using %d most recent earlier digest(es).",
+                    start, end, len(digests),
+                )
+            else:
+                raise RuntimeError(f"No saved Pulse digests found for {start} through {end}, and no earlier digests are available.")
         with LearningRepo() as repo:
             picks = repo.picks()
             decision = apply_weekly_policy(picks, today)

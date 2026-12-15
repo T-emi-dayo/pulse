@@ -36,3 +36,17 @@ def read_weekly_digests(folder: Path, start: date, end: date) -> list[dict[str, 
         {"date": day.isoformat(), "content": path.read_text(encoding="utf-8")}
         for day, path in sorted(selected, key=lambda item: (item[0], item[1].name))
     ]
+
+
+def read_latest_digests(folder: Path, before: date, limit: int = 7) -> list[dict[str, str]]:
+    """Return the most recent saved digests before a window, as a gap fallback."""
+    selected: list[tuple[date, Path]] = []
+    for path in folder.glob("pulse_digest_*.md"):
+        day = digest_date(path)
+        if day is not None and day < before:
+            selected.append((day, path))
+    latest = sorted(selected, key=lambda item: (item[0], item[1].name))[-limit:]
+    return [
+        {"date": day.isoformat(), "content": path.read_text(encoding="utf-8")}
+        for day, path in latest
+    ]

@@ -1,13 +1,8 @@
 {
   "run_key": "2026-12-15",
   "status": "failed",
-<<<<<<< Updated upstream
-  "started_at": "2026-12-15T17:20:25.635126+00:00",
-  "finished_at": "2026-12-15T17:21:10.045177+00:00",
-=======
-  "started_at": "2026-12-15T17:18:25.127782+00:00",
-  "finished_at": "2026-12-15T17:20:04.818999+00:00",
->>>>>>> Stashed changes
+  "started_at": "2026-12-15T17:43:25.088218+00:00",
+  "finished_at": "2026-12-15T17:44:44.335929+00:00",
   "stage": "graph",
   "error": "expected string or bytes-like object, got 'list'"
 }

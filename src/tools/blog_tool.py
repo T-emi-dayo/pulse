@@ -1,6 +1,9 @@
 import feedparser
+import re
 import time
 from datetime import datetime, timezone, timedelta
+
+import httpx
 
 from src.schemas.RawItem import RawItem
 
@@ -16,6 +19,14 @@ DEFAULT_FEEDS: list[str] = [
 
 CUTOFF_HOURS = 24
 FEED_PARSE_ATTEMPTS = 3
+
+
+def _repair_xml(content: bytes) -> bytes:
+    """Remove illegal XML code points and escape bare ampersands in feed text."""
+    text = content.decode("utf-8", errors="replace")
+    text = re.sub(r"[^\x09\x0A\x0D\x20-\uD7FF\uE000-\uFFFD\U00010000-\U0010FFFF]", "", text)
+    text = re.sub(r"&(?!#(?:\d+|x[0-9A-Fa-F]+);|[A-Za-z][A-Za-z0-9]+;)", "&amp;", text)
+    return text.encode("utf-8")
 
 
 def _parse_feed(feed_url: str):
@@ -36,7 +47,16 @@ def _parse_feed(feed_url: str):
             print(f"[blog] Feed {feed_url} has malformed XML; using {len(feed.entries)} parsed entr(y/ies).")
             return feed
         if attempt == FEED_PARSE_ATTEMPTS - 1:
-            print(f"[blog] Failed to parse feed {feed_url} after {FEED_PARSE_ATTEMPTS} attempts: {feed.bozo_exception}")
+            try:
+                response = httpx.get(feed_url, timeout=15, follow_redirects=True)
+                response.raise_for_status()
+                repaired = feedparser.parse(_repair_xml(response.content))
+                if repaired.entries:
+                    print(f"[blog] Repaired malformed XML from {feed_url}; using {len(repaired.entries)} parsed entr(y/ies).")
+                    return repaired
+            except Exception as exc:
+                print(f"[blog] Repair fetch failed for {feed_url}: {exc}")
+            print(f"[blog] Skipping malformed feed {feed_url} after {FEED_PARSE_ATTEMPTS} attempts: {feed.bozo_exception}")
             return None
         time.sleep(0.5 * (2 ** attempt))
     return None

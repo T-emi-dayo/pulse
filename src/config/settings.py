@@ -41,6 +41,7 @@ class Settings(BaseSettings):
    BASE_MODEL: str = "gemini-2.5-flash"
    BASE_TEMPERATURE: int = 0
    INGESTION_MODEL: str = "gemini-2.5-flash"
+   PICKER_FALLBACK_MODEL: str = "gemini-2.5-flash-lite"
    INGESTION_TEMPERATURE: float = 0.1
    SUMMARIZATION_MODEL: str = "gemini-2.5-flash"
 

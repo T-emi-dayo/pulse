@@ -33,6 +33,7 @@
   },
   "https://docs.anthropic.com/en/docs/welcome": {
     "hash": "8e853edef47c4fba66d8ffb2588181714404accb32e2e52781ed4e78c843c105",
+<<<<<<< Updated upstream
     "last_checked": "2026-12-15T17:20:25.639704+00:00"
   },
   "https://huggingface.co/docs/transformers/index": {
@@ -42,5 +43,16 @@
   "https://docs.ray.io/en/latest/index.html": {
     "hash": "bd617d5aa824d09156cf7f5a6d446cdfc8279f8bfcfeccf64f935a529904bf96",
     "last_checked": "2026-12-15T17:20:26.932058+00:00"
+=======
+    "last_checked": "2026-12-15T17:18:25.132639+00:00"
+  },
+  "https://huggingface.co/docs/transformers/index": {
+    "hash": "c907743cd8058e6bbaa1adc5f0f9e2bebfc785645e6db156105e8f7c12153242",
+    "last_checked": "2026-12-15T17:18:26.438973+00:00"
+  },
+  "https://docs.ray.io/en/latest/index.html": {
+    "hash": "bd617d5aa824d09156cf7f5a6d446cdfc8279f8bfcfeccf64f935a529904bf96",
+    "last_checked": "2026-12-15T17:18:26.438973+00:00"
+>>>>>>> Stashed changes
   }
 }

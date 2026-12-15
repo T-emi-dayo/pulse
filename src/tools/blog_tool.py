@@ -95,29 +95,41 @@ def fetch_blogs(feed_urls: list[str], keywords: list[str]) -> list[RawItem]:
     items: list[RawItem] = []
 
     for feed_url in feeds_to_parse:
-        feed = _parse_feed(feed_url)
+        try:
+            feed = _parse_feed(feed_url)
+        except Exception as exc:
+            print(f"[blog] Skipping feed {feed_url} after unexpected parser error: {exc}")
+            continue
         if feed is None:
             continue
 
         for entry in feed.entries:
-            published = _parse_entry_date(entry)
-            if published is None or published < cutoff:
-                continue
+            try:
+                published = _parse_entry_date(entry)
+                if published is None or published < cutoff:
+                    continue
 
-            text = f"{entry.title} {entry.get('summary', '')}".lower()
-            if keywords and not any(kw.lower() in text for kw in keywords):
-                continue
+                title = entry.get("title", "").strip()
+                url = entry.get("link", "").strip()
+                if not title or not url:
+                    continue
+                summary = entry.get("summary", "")
+                text = f"{title} {summary}".lower()
+                if keywords and not any(kw.lower() in text for kw in keywords):
+                    continue
 
-            items.append(
-                RawItem(
-                    title=entry.title.strip(),
-                    url=entry.link,
-                    source_type="blog",
-                    excerpt=entry.get("summary", "")[:500],
-                    published_at=published.isoformat(),
-                    content_hash=None,
-                    full_content=None,
+                items.append(
+                    RawItem(
+                        title=title,
+                        url=url,
+                        source_type="blog",
+                        excerpt=summary[:500],
+                        published_at=published.isoformat(),
+                        content_hash=None,
+                        full_content=None,
+                    )
                 )
-            )
+            except Exception as exc:
+                print(f"[blog] Skipping malformed entry from {feed_url}: {exc}")
 
     return items

@@ -50,7 +50,17 @@ class SummarizationNode(BaseNode):
         if not items:
             return {"summaries": []}
 
-        prompt = get_prompt_template(prompt_key).format(items=_format_items(items))
+        failures = "\n".join(f"- {error}" for error in state.errors) or "- None"
+        prompt = get_prompt_template(prompt_key).format(
+            items=_format_items(items), source_failures=failures,
+        )
+        if state.errors:
+            prompt += (
+                "\n\nSource retrieval failures for this run:\n"
+                f"{failures}\n\n"
+                "Briefly disclose these unavailable sources or categories in the summary. "
+                "Do not infer or invent any missing results."
+            )
 
         try:
             summary_text = self.ai_service.generate(

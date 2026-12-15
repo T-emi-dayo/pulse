@@ -6,6 +6,7 @@ Handles all interactions with Google Gemini LLM.
 
 import json
 import logging
+import time
 import tempfile
 from typing import Any
 
@@ -31,6 +32,31 @@ class AIService:
         llm = ChatGoogleGenerativeAI(model = model_name or settings.BASE_MODEL, api_key=settings.GEMINI_API_KEY)
         return llm
 
+    @staticmethod
+    def _temporary_model_error(exc: Exception) -> bool:
+        message = str(exc).upper()
+        return any(marker in message for marker in ("503", "UNAVAILABLE", "RESOURCE_EXHAUSTED", "429", "TOO MANY REQUESTS"))
+
+    def invoke_with_fallback(self, prompt: Any, model_name: str | None = None, *, configure=None, fallback_model: str | None = None):
+        """Invoke the selected model, retrying transient capacity errors on fallback."""
+        primary = model_name or settings.BASE_MODEL
+        fallback = fallback_model or settings.LLM_FALLBACK_MODEL
+        for attempt in range(2):
+            model = primary if attempt == 0 else fallback
+            if attempt and (not model or model == primary):
+                raise original_error
+            try:
+                llm = self.call_llm(model_name=model)
+                if configure:
+                    llm = configure(llm)
+                return llm.invoke(prompt)
+            except Exception as exc:
+                if attempt or not self._temporary_model_error(exc):
+                    raise
+                original_error = exc
+                self.logger.warning("Model %s temporarily unavailable; retrying with %s.", primary, fallback)
+                time.sleep(1)
+
     def generate(self, prompt: str, model_name: str | None = None) -> str:
         """Return a plain-text completion from the Gemini API.
 
@@ -49,8 +75,7 @@ class AIService:
             The raw text produced by the model.
         """
 
-        llm = self.call_llm(model_name = model_name)
-        output = llm.invoke(prompt)
+        output = self.invoke_with_fallback(prompt, model_name)
         
         return output.content
     
@@ -69,15 +94,13 @@ class AIService:
             LangChain-compatible tools specification; if provided, the model can call these tools as part of its response generation.
         """
 
-        llm = self.call_llm(model_name=model_name)
-        if tools:
-            llm = llm.bind_tools([schema], tools=tools,
-                                        ls_structured_output_format={"kwargs": {"method": "function_calling"},
-                                                                     "schema": schema,})
-        else:
-            llm = llm.bind_tools([schema], ls_structured_output_format={"kwargs": {"method": "function_calling"},
-                                                                        "schema": schema,})
-        output = llm.invoke(prompt)
+        def configure(llm):
+            if tools:
+                return llm.bind_tools([schema], tools=tools,
+                    ls_structured_output_format={"kwargs": {"method": "function_calling"}, "schema": schema})
+            return llm.bind_tools([schema], ls_structured_output_format={
+                "kwargs": {"method": "function_calling"}, "schema": schema})
+        output = self.invoke_with_fallback(prompt, model_name, configure=configure)
         return output.model_dump() if hasattr(output, 'model_dump') else output
     
     def call_llm_with_tools(self, model_name: str, temperature: int,prompt: str, schema: Any, tools: Any | None = None):

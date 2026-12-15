@@ -1,7 +1,6 @@
 """Prompt construction and structured weekly candidate generation."""
 
 import json
-import logging
 
 from src.config.settings import settings
 from src.prompts.templates import get_prompt_template
@@ -9,7 +8,6 @@ from src.pulsedev.schemas import PickProposal
 from src.pulsedev.user_profile import LearningEvidence, UserProfile
 from src.services.AIService import AIService
 
-logger = logging.getLogger(__name__)
 
 
 def _compact_profile(profile: UserProfile | dict) -> dict:
@@ -68,16 +66,10 @@ def build_picker_prompt(
 
 def choose_pick(prompt: str) -> dict:
     service = AIService()
-    llm = service.call_llm(model_name=settings.INGESTION_MODEL)
-    try:
-        response = llm.with_structured_output(PickProposal).invoke(prompt)
-    except Exception as exc:
-        message = str(exc).upper()
-        if not any(marker in message for marker in ("503", "UNAVAILABLE", "RESOURCE_EXHAUSTED")):
-            raise
-        fallback = settings.PICKER_FALLBACK_MODEL
-        if not fallback or fallback == settings.INGESTION_MODEL:
-            raise
-        logger.warning("Picker model %s unavailable; retrying with %s.", settings.INGESTION_MODEL, fallback)
-        response = service.call_llm(model_name=fallback).with_structured_output(PickProposal).invoke(prompt)
+    response = service.invoke_with_fallback(
+        prompt,
+        settings.INGESTION_MODEL,
+        configure=lambda llm: llm.with_structured_output(PickProposal),
+        fallback_model=settings.PICKER_FALLBACK_MODEL,
+    )
     return response.model_dump(mode="json")

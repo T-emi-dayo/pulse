@@ -1,0 +1,7 @@
+{
+  "run_key": "2026-w50",
+  "started_at": "2026-12-15T00:02:45.709711+00:00",
+  "status": "failed",
+  "error": "No saved Pulse digests found for 2026-12-07 through 2026-12-13.",
+  "finished_at": "2026-12-15T00:02:45.727462+00:00"
+}

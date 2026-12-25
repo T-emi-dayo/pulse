@@ -76,8 +76,23 @@ class AIService:
         """
 
         output = self.invoke_with_fallback(prompt, model_name)
-        
-        return output.content
+        content = output.content
+        if isinstance(content, list):
+            text_parts = []
+            for block in content:
+                if isinstance(block, str):
+                    text_parts.append(block)
+                elif isinstance(block, dict):
+                    if block.get("type") == "text" and isinstance(block.get("text"), str):
+                        text_parts.append(block["text"])
+                elif getattr(block, "type", None) == "text":
+                    text = getattr(block, "text", None)
+                    if isinstance(text, str):
+                        text_parts.append(text)
+            content = "".join(text_parts)
+        elif not isinstance(content, str):
+            content = str(content) if content is not None else ""
+        return content
     
     def generate_json(self, model_name: str,prompt: str, schema: Any, tools: Any | None = None):
         """Request a structured JSON completion from Gemini.

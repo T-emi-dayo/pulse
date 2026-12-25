@@ -145,7 +145,7 @@ class TopicProfile(TypedDict):
 | `docs` | `fetch_docs` | httpx + BeautifulSoup + SHA-256 hash diff; only changed pages emit items |
 | `research_paper` | `fetch_research_papers` | `arxiv` + HuggingFace RSS, de-duplicated by URL |
 | `news` | `fetch_news` | `ddgs` news search; keywords joined into one OR query |
-| `blog` | `fetch_blogs` | feedparser over profile URLs, falling back to `DEFAULT_FEEDS` |
+| `blog` | `fetch_blogs` | feedparser over profile URLs, falling back to `DEFAULT_FEEDS`; retries parse failures, repairs common invalid XML, and skips unusable feeds/entries |
 
 All ingestion is pure code. No LLM is used before summarization.
 
@@ -161,7 +161,7 @@ All ingestion is pure code. No LLM is used before summarization.
 4. On exception, appends `"[ingest_x] <msg>"` to a local `errors` list and continues
 5. Returns `{"raw_items": items, "errors": errors}`
 
-Source fetches retry up to three times with exponential backoff. Errors remain non-fatal per source.
+Source fetches retry up to three times with exponential backoff. Errors remain non-fatal per source and accumulate in `AgentState.errors`. Summarization prompts receive those failures and are told to disclose unavailable sources without inventing results; the final digest also lists the errors. Each summarization call retries once with `LLM_FALLBACK_MODEL` on temporary 503/429 capacity errors.
 
 ---
 
@@ -181,7 +181,7 @@ START ──> 5 ingest nodes (parallel) ──> dedup ──> 5 summarize nodes 
 ## Config
 
 `src/config/settings.py`:
-- `Settings` (pydantic-settings, reads `.env`): `GEMINI_API_KEY`, `RESEND_API_KEY`, `DIGEST_FROM_EMAIL`, `DIGEST_TO_EMAIL`, `BASE_MODEL`, `INGESTION_MODEL`, `SUMMARIZATION_MODEL`
+- `Settings` (pydantic-settings, reads `.env`): `GEMINI_API_KEY`, `RESEND_API_KEY`, `DIGEST_FROM_EMAIL`, `DIGEST_TO_EMAIL`, `BASE_MODEL`, `INGESTION_MODEL`, `SUMMARIZATION_MODEL`, `LLM_FALLBACK_MODEL`, `PICKER_FALLBACK_MODEL`
 - `TOP_N_BY_SOURCE = {github_release: 10, docs: 10, research_paper: 5, news: 20, blog: 10}`
 - `LOOKBACK_HOURS = 24`
 

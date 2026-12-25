@@ -86,7 +86,9 @@ cp .env.example .env     # then fill in the values below
 | `RESEND_API_KEY` | Yes | Sending the digest email |
 | `DIGEST_FROM_EMAIL` | Yes | Sender; the address must be verified in Resend |
 | `DIGEST_TO_EMAIL` | Yes | Recipient |
-| `BASE_MODEL`, `SUMMARIZATION_MODEL`, `INGESTION_MODEL` | No | Gemini model names (default `gemini-2.5-flash`) |
+| `BASE_MODEL`, `SUMMARIZATION_MODEL`, `INGESTION_MODEL` | No | Primary Gemini model names (default `gemini-2.5-flash`) |
+| `LLM_FALLBACK_MODEL` | No | Fallback for Pulse generation and summarization after temporary 503/429 capacity errors (default `gemini-2.5-flash-lite`) |
+| `PICKER_FALLBACK_MODEL` | No | Fallback for PulseDev weekly picker after temporary 503/429 capacity errors (default `gemini-2.5-flash-lite`) |
 | `LEARNING_LOG_PATH` | No | Local learning-repo checkout for CLI previews and the dashboard |
 
 `.env.example` also contains legacy template entries for the LLM provider, vector DB, and Redis that Pulse does not currently read. News ingestion uses DuckDuckGo through `ddgs`; it does not require `NEWS_API_KEY`.
@@ -97,7 +99,7 @@ cp .env.example .env     # then fill in the values below
 uv run python -m src.runner
 ```
 
-This runs the full pipeline and sends the email. It exits non-zero if the graph fails, no digest is produced, or email is not configured.
+This runs the full pipeline and sends the email. Individual source retrieval and summarization failures are recorded and the run continues with available sources; the digest asks the summarizer to disclose unavailable sources. Gemini capacity errors retry once using the configured fallback model. The command exits non-zero if the graph fails, no digest is produced, or email is not configured.
 
 To run only the graph and print the digest:
 
@@ -147,6 +149,8 @@ Add these Actions variables to Pulse:
 | `LEARNING_REPO_BRANCH` | Optional; defaults to `main` |
 | `LEARNING_ANCHOR` | Optional longer-term direction for picks; has a broad self-development default |
 | `LEARNING_PROFILE` | Optional current strengths and areas of interest; has a broad default |
+| `LLM_FALLBACK_MODEL` | Optional fallback Gemini model for Pulse generation and summarization; defaults to `gemini-2.5-flash-lite` |
+| `PICKER_FALLBACK_MODEL` | Optional fallback Gemini model for PulseDev; defaults to `gemini-2.5-flash-lite` |
 
 PulseDev bootstraps `_template/`, `picks/`, `profile.json`, `index.json`, and the validation workflow when the configured learning repo is empty or has no `_template/`. Existing files are preserved. The repo is expected to be private; do not put employer or client material in it.
 
@@ -168,7 +172,7 @@ uv run pulsedev preview --learning-log "path/to/learning-log" --dry-run
 uv run pulsedev preview --learning-log "path/to/learning-log" --invoke
 ```
 
-The dry run shows the exact prompt and predicts the weekly status-policy action without calling Gemini. `--invoke` asks Gemini for three lightweight candidates, selected-pick details, and optional profile topic-label changes based only on completed pick titles and status. Both preview modes avoid creating a pick, pushing to GitHub, or sending email. Digest selection is limited to the previous Monday-Sunday window; `--digest PATH` may be repeated only for files dated within that window. The profile wizard adds items to the named knowledge sections while preserving existing IDs and evidence dates.
+The dry run shows the exact prompt and predicts the weekly status-policy action without calling Gemini. `--invoke` asks Gemini for three lightweight candidates, selected-pick details, and optional profile topic-label changes based only on completed pick titles and status. Both preview modes avoid creating a pick, pushing to GitHub, or sending email. CLI digest selection is limited to the previous Monday-Sunday window; `--digest PATH` may be repeated only for files dated within that window. The scheduled PulseDev runner falls back to up to seven most recent earlier saved digests when the prior week has none. The profile wizard adds items to the named knowledge sections while preserving existing IDs and evidence dates.
 
 After editing `profile.json` in your local learning-repo checkout, commit and push it so the scheduled Actions workflow sees the updated profile.
 

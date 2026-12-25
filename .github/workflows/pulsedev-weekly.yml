@@ -37,6 +37,7 @@ jobs:
           LEARNING_REPO_BRANCH: ${{ vars.LEARNING_REPO_BRANCH || 'main' }}
           LEARNING_ANCHOR: ${{ vars.LEARNING_ANCHOR || 'Build durable technical capability through weekly, compounding learning. Use AI/ML strengths while exploring useful foundations and adjacent areas.' }}
           LEARNING_PROFILE: ${{ vars.LEARNING_PROFILE || 'Strongest in LLM and agentic systems. Open to backend, deployment, mathematics, theory, experiments, and practical personal tools.' }}
+          PICKER_FALLBACK_MODEL: ${{ vars.PICKER_FALLBACK_MODEL || 'gemini-2.5-flash-lite' }}
         run: uv run python -m src.pulsedev.runner
       - name: Commit PulseDev run record
         if: always()

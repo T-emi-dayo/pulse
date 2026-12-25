@@ -14,6 +14,7 @@ from pathlib import Path
 from src.graph import pulse_graph
 from src.config.profiles import TOPIC_PROFILES
 from src.services.email_service import send_digest
+from src.tools.github_search_tool import mark_github_releases_sent
 from src.utils.redaction import redact_secrets
 
 logging.basicConfig(
@@ -80,6 +81,7 @@ def main() -> None:
 
     try:
         send_digest(result)
+        mark_github_releases_sent(result.get("deduped_items", []))
     except RuntimeError as exc:
         # Configuration error — log clearly and exit
         logger.error(str(exc))

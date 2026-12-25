@@ -42,10 +42,11 @@ class SummarizationNode(BaseNode):
 
     def _summarize(self, state: AgentState, source_type: str, prompt_key: str) -> dict:
         source_bank = _source_bank(state.deduped_items)
+        source_types = {source_type} if isinstance(source_type, str) else set(source_type)
         items = [
             (source_id, item)
             for source_id, item in source_bank.items()
-            if item.source_type == source_type
+            if item.source_type in source_types
         ]
         if not items:
             return {"summaries": []}
@@ -79,7 +80,11 @@ class SummarizationNode(BaseNode):
         }
 
     def summarize_github_releases(self, state: AgentState) -> dict:
-        return self._summarize(state, "github_release", "summarize_github_release")
+        # README changes were ingested but had no graph summarizer, so they
+        # disappeared from the digest. Keep them with release notes here.
+        return self._summarize(
+            state, ("github_release", "github_readme"), "summarize_github_release"
+        )
 
     def summarize_docs(self, state: AgentState) -> dict:
         return self._summarize(state, "docs", "summarize_docs")

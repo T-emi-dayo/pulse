@@ -40,6 +40,6 @@ packages = ["src"]
 include = ["src/prompts/prompt.yaml"]
 
 [project.scripts]
-pulse = "main:main"
+pulse = "src.runner:main"
 pulsedev = "src.pulsedev.cli:main"
 pulse-dashboard = "src.dashboard.app:main"

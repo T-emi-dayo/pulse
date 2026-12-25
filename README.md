@@ -34,7 +34,7 @@ Errors are non-fatal. Each node appends to `errors` and returns whatever it coll
 | `news` | `src/tools/news_tool.py` | DuckDuckGo news search via `ddgs` (no API key) |
 | `blog` | `src/tools/blog_tool.py` | `feedparser` over RSS feeds, with default feeds when a profile has none |
 
-Hashes for change detection are persisted in `pulse/state/docs_hashes.json` and `pulse/state/github_readme_hashes.json`.
+Hashes for change detection are persisted in `pulse/state/docs_hashes.json` and `pulse/state/github_readme_hashes.json`. Previously sent GitHub release URLs are stored in `pulse/state/github_release_urls.json` to prevent repeats across days; the daily workflow commits all `pulse/state/` files.
 
 ## Project structure
 
@@ -43,7 +43,6 @@ Pulse/
 ├── pyproject.toml, uv.lock       # Dependencies (managed with uv)
 ├── .github/workflows/            # Daily Pulse and weekly PulseDev schedules
 ├── templates/learning-log/       # Bootstrap structure for the separate learning repo
-├── Dockerfile, docker-compose.yml
 ├── .env.example
 ├── CLAUDE.md                     # Context for Claude Code
 ├── docs/                         # Design notes and project rules
@@ -65,7 +64,7 @@ Pulse/
     ├── config/
     │   ├── settings.py           # Env settings, TOP_N_BY_SOURCE, LOOKBACK_HOURS
     │   └── profiles.py           # TOPIC_PROFILES: what to track
-    ├── prompts/prompt.yaml      # All LLM prompt text
+    ├── prompts/prompt.yaml      # Canonical prompt catalog, loaded by templates.py
     └── services/                 # AIService (Gemini), email_service (Resend)
 ```
 
@@ -99,7 +98,7 @@ cp .env.example .env     # then fill in the values below
 uv run python -m src.runner
 ```
 
-This runs the full pipeline and sends the email. Individual source retrieval and summarization failures are recorded and the run continues with available sources; the digest asks the summarizer to disclose unavailable sources. Gemini capacity errors retry once using the configured fallback model. The command exits non-zero if the graph fails, no digest is produced, or email is not configured.
+This runs the full pipeline and sends the email. Individual source retrieval and summarization failures are recorded and the run continues with available sources; the digest asks the summarizer to disclose unavailable sources. Gemini capacity errors retry once using the configured fallback model. The command exits non-zero if the graph fails, no digest is produced, or email is not configured. December 2026 run records are retained in `data/runs/`; the failures exposed Gemini responses arriving as lists of content blocks, so `AIService.generate` now extracts text blocks before downstream summarization and email rendering.
 
 To run only the graph and print the digest:
 
@@ -188,8 +187,6 @@ Open `http://127.0.0.1:8765`. It shows your profile as an explorable topic graph
 
 ## Known issues
 
-- `src/main.py`, `main.py`, the `Dockerfile` and `docker-compose.yml` still describe an earlier FastAPI scaffold. `src/main.py` imports `src.api`, which does not exist, so the container commands will not start. Use `src.runner` instead.
-- The `Dockerfile` uses Python 3.11, but `pyproject.toml` requires 3.13.
 - `src/agents/dedup_node.py` dedups by URL only.
 
 ## Tests

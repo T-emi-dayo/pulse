@@ -9,6 +9,7 @@ from src.schemas.RawItem import RawItem
 
 
 HASH_STORE_PATH = Path("pulse/state/github_readme_hashes.json")
+RELEASE_URL_STORE_PATH = Path("pulse/state/github_release_urls.json")
 CUTOFF_HOURS = 24
 
 
@@ -50,6 +51,10 @@ def fetch_github_releases(repos: list[str]) -> list[RawItem]:
     """
     cutoff = _get_cutoff()
     items: list[RawItem] = []
+    try:
+        sent_urls = set(json.loads(RELEASE_URL_STORE_PATH.read_text(encoding="utf-8")))
+    except (FileNotFoundError, json.JSONDecodeError):
+        sent_urls = set()
 
     for repo in repos:
         url = f"https://github.com/{repo}/releases.atom"
@@ -80,6 +85,9 @@ def fetch_github_releases(repos: list[str]) -> list[RawItem]:
 
             if published < cutoff:
                 break  # releases.atom is date-ordered, safe to break
+            entry_url = entry.link
+            if entry_url in sent_urls:
+                continue
 
             # entry.content[0].value contains the release notes HTML
             raw_content = entry.get("content", [{}])[0].get("value", "") or entry.get("summary", "")
@@ -87,7 +95,7 @@ def fetch_github_releases(repos: list[str]) -> list[RawItem]:
             items.append(
                 RawItem(
                     title=f"[{repo}] {entry.title.strip()}",
-                    url=entry.link,
+                    url=entry_url,
                     source_type="github_release",
                     excerpt=raw_content[:500],
                     published_at=published.isoformat(),
@@ -95,8 +103,22 @@ def fetch_github_releases(repos: list[str]) -> list[RawItem]:
                     full_content=raw_content or None,
                 )
             )
+            sent_urls.add(entry_url)
 
     return items
+
+
+def mark_github_releases_sent(items: list) -> None:
+    """Persist release URLs only after their digest was successfully delivered."""
+    try:
+        sent_urls = set(json.loads(RELEASE_URL_STORE_PATH.read_text(encoding="utf-8")))
+    except (FileNotFoundError, json.JSONDecodeError):
+        sent_urls = set()
+    sent_urls.update(item.url for item in items if item.source_type == "github_release")
+    RELEASE_URL_STORE_PATH.parent.mkdir(parents=True, exist_ok=True)
+    RELEASE_URL_STORE_PATH.write_text(
+        json.dumps(sorted(sent_urls), indent=2) + "\n", encoding="utf-8"
+    )
 
 
 # ── GitHub README ─────────────────────────────────────────────────────────────

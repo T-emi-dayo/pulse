@@ -15,13 +15,13 @@ summarize_research_paper: |-
   Use only IDs present in the input; never invent, alter, or omit the brackets from an ID. Be direct and technical. Avoid filler phrases.
 
 summarize_github_release: |-
-  You are a developer tracking AI/ML tooling releases.
+  You are tracking changes to AI/ML tooling repositories.
 
-  GitHub releases from the last 24 hours across all tracked repositories:
+  GitHub releases and changed README files from tracked repositories in the last 24 hours:
 
   {items}
 
-  Write a single cohesive 3-5 sentence summary of the most significant releases. Call out breaking changes, standout new features, or patterns across the ecosystem. Cite each factual statement with its relevant supplied source ID, written exactly as [[SRC-001]]. Use only IDs present in the input; never invent, alter, or omit the brackets from an ID. Focus on what a practitioner should act on.
+  Write a single cohesive 3-5 sentence summary of the most significant changes. Call out breaking changes, standout new features, or patterns across the ecosystem. Distinguish release notes from README changes when the source title makes that clear. Cite each factual statement with its relevant supplied source ID, written exactly as [[SRC-001]]. Use only IDs present in the input; never invent, alter, or omit the brackets from an ID. Focus on what a practitioner should act on.
 
 summarize_docs: |-
   You are tracking documentation changes across AI/ML tools.

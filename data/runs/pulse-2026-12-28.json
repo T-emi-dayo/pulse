@@ -1,0 +1,8 @@
+{
+  "run_key": "2026-12-28",
+  "status": "degraded",
+  "started_at": "2026-12-28T12:55:01.118754+00:00",
+  "finished_at": "2026-12-28T12:55:55.715436+00:00",
+  "elapsed_seconds": 54.6,
+  "error_count": 6
+}

@@ -1,0 +1,114 @@
+[
+  {
+    "title": "A Grid Prompt Made Gemini Storyboard Shots 1.57x More Distinct",
+    "url": "https://towardsdatascience.com/a-grid-prompt-made-gemini-storyboard-shots-157x-more-distinct/",
+    "source_type": "blog",
+    "source_name": "towardsdatascience.com",
+    "topic": "LLM Agents & Frameworks",
+    "published_at": "2026-12-29T18:00:00+00:00"
+  },
+  {
+    "title": "Google, rubato a Natale il codice di due modelli dell'intelligenza artificiale Gemini: indaga l'FBI",
+    "url": "https://www.msn.com/it-it/notizie/other/google-rubato-a-natale-il-codice-di-due-modelli-dellintelligenza-artificiale-gemini-indaga-lfbi/ar-AA2kAMAI?ocid=BingNewsVerp",
+    "source_type": "news",
+    "source_name": "Corriere della Sera on MSN",
+    "topic": "Foundation Models & Research",
+    "published_at": "2026-12-29T11:41:23+00:00"
+  },
+  {
+    "title": "California Should Act to Protect Americans From A.I.",
+    "url": "https://www.nytimes.com/2026/12/30/opinion/california-ai-regulation-assure-act.html",
+    "source_type": "news",
+    "source_name": "The New York Times",
+    "topic": "Open Source Models & Fine-tuning",
+    "published_at": "2026-12-30T11:41:24.842148+00:00"
+  },
+  {
+    "title": "AI predictions 2027: 5 big calls by Microsoft AI CEO",
+    "url": "https://www.msn.com/en-in/technology/artificial-intelligence/ai-predictions-2027-5-big-calls-by-microsoft-ai-ceo/ar-AA2kBp7T?ocid=BingNewsVerp",
+    "source_type": "news",
+    "source_name": "Digit on MSN",
+    "topic": "AI Safety & Evaluation",
+    "published_at": "2026-12-30T11:41:25.393803+00:00"
+  },
+  {
+    "title": "PreciseGen: Enabling Precise Image Generation and Editing in Unified Multimodal Models",
+    "url": "http://arxiv.org/abs/2612.47191v1",
+    "source_type": "research_paper",
+    "source_name": "arxiv",
+    "topic": "LLM Agents & Frameworks",
+    "published_at": "2026-12-29T18:59:57+00:00"
+  },
+  {
+    "title": "Bridging Perceptual and Analytic Dynamics via Function Alignment",
+    "url": "http://arxiv.org/abs/2612.47187v1",
+    "source_type": "research_paper",
+    "source_name": "arxiv",
+    "topic": "LLM Agents & Frameworks",
+    "published_at": "2026-12-29T18:59:37+00:00"
+  },
+  {
+    "title": "Bound states and non-Hermitian skin effects on ordinary lattice defects",
+    "url": "http://arxiv.org/abs/2612.47185v1",
+    "source_type": "research_paper",
+    "source_name": "arxiv",
+    "topic": "LLM Agents & Frameworks",
+    "published_at": "2026-12-29T18:59:33+00:00"
+  },
+  {
+    "title": "Quantum Simulation of Heavy Element Chemistry with the X2C Hamiltonian",
+    "url": "http://arxiv.org/abs/2612.47183v1",
+    "source_type": "research_paper",
+    "source_name": "arxiv",
+    "topic": "LLM Agents & Frameworks",
+    "published_at": "2026-12-29T18:59:14+00:00"
+  },
+  {
+    "title": "New Characterization of the Minimum Distance of Matrix-Product Codes and Related Quantum Error-Correcting Codes",
+    "url": "http://arxiv.org/abs/2612.47182v1",
+    "source_type": "research_paper",
+    "source_name": "arxiv",
+    "topic": "LLM Agents & Frameworks",
+    "published_at": "2026-12-29T18:59:09+00:00"
+  },
+  {
+    "title": "Wall Crossing and Refined Kontsevich-Soibelman Operator",
+    "url": "http://arxiv.org/abs/2612.47189v1",
+    "source_type": "research_paper",
+    "source_name": "arxiv",
+    "topic": "Foundation Models & Research",
+    "published_at": "2026-12-29T18:59:51+00:00"
+  },
+  {
+    "title": "Imagine a World with an Evolving Panoramic Memory",
+    "url": "http://arxiv.org/abs/2612.47188v1",
+    "source_type": "research_paper",
+    "source_name": "arxiv",
+    "topic": "Foundation Models & Research",
+    "published_at": "2026-12-29T18:59:44+00:00"
+  },
+  {
+    "title": "WorldBind: Surfel-Anchored Memory for Persistent World Generation",
+    "url": "http://arxiv.org/abs/2612.47186v1",
+    "source_type": "research_paper",
+    "source_name": "arxiv",
+    "topic": "Foundation Models & Research",
+    "published_at": "2026-12-29T18:59:33+00:00"
+  },
+  {
+    "title": "Achieving fairness with hard constraints in scheduling, matching, and matroid intersection",
+    "url": "http://arxiv.org/abs/2612.47190v1",
+    "source_type": "research_paper",
+    "source_name": "arxiv",
+    "topic": "Open Source Models & Fine-tuning",
+    "published_at": "2026-12-29T18:59:51+00:00"
+  },
+  {
+    "title": "Products of Rectangular Macdonald Polynomials",
+    "url": "http://arxiv.org/abs/2612.47180v1",
+    "source_type": "research_paper",
+    "source_name": "arxiv",
+    "topic": "AI Safety & Evaluation",
+    "published_at": "2026-12-29T18:57:34+00:00"
+  }
+]
